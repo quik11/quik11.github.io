@@ -17,8 +17,8 @@
 <header class="hud" id="top">
   <a class="logo" href="#top" aria-label="Back to top">KHANH<span>.</span>TRAN</a>
   <nav>
-    <a href="#stage1">@anh.cayy</a>
-    <a href="#stage2">Game</a>
+    <a href="#stage1">Game</a>
+    <a href="#stage2">@anh.cayy</a>
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Contact</a>
@@ -58,11 +58,84 @@
   </div>
 </section>
 
-<!-- ============ STAGE 01 · @anh.cayy ============ -->
+<!-- ============ STAGE 01 ============ -->
 <section class="stage" id="stage1">
   <div class="wrap">
     <header class="stage-head">
       <span class="stage-no">STAGE 01</span>
+      <h2>NEU Student</h2>
+      <p class="sub">2D pixel platformer · Graduation thesis · Unity</p>
+    </header>
+
+    <div class="intro-grid">
+      <figure class="screen">
+        <video id="gameplay" src="assets/gameplay.mp4" poster="assets/gameplay_poster.jpg" controls muted loop playsinline preload="metadata"></video>
+        <figcaption>Gameplay capture · ~1 min</figcaption>
+      </figure>
+      <div class="intro-text">
+        <p>A 2D pixel-art platformer I built <strong>solo</strong> in Unity as my IT graduation thesis at the National Economics University (NEU), Hanoi.</p>
+        <p>I drew every sprite by hand in Piskel, frame by frame: the hero, a NEU student in the university uniform, and a pillow demon enemy. Then I set up all animations in-engine.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Solo: character design, sprite animation, Unity implementation</dd></div>
+          <div><dt>Tools</dt><dd><span class="chip">Piskel</span><span class="chip">Unity</span></dd></div>
+          <div><dt>Focus</dt><dd>Character design and frame-by-frame animation</dd></div>
+          <div><dt>Takeaway</dt><dd>Building a whole game myself taught me how artwork is actually used in a product: imported, sliced, layered and animated. I prepare files that are ready to use from the start.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Sprite sheet + live player -->
+    <div class="sheet-block">
+      <h3 class="block-title">Run cycle · sprite sheet</h3>
+      <div class="sheet-row">
+        <div class="sheet-scroll">
+          <img class="px sheet" src="assets/neu/run_sheet.png" alt="Sprite sheet of the run cycle, 11 frames">
+          <div class="frame-marks" aria-hidden="true"></div>
+        </div>
+        <div class="player">
+          <div class="player-view"><div class="runner" id="runner"></div></div>
+          <div class="player-ctrl">
+            <button type="button" id="pp" aria-label="Pause">❚❚</button>
+            <button type="button" id="step" aria-label="Next frame">▶|</button>
+            <button type="button" class="spd" data-fps="6">0.5×</button>
+            <button type="button" class="spd on" data-fps="12">1×</button>
+            <button type="button" class="spd" data-fps="24">2×</button>
+          </div>
+          <p class="frame-no">Frame <span id="fno">1</span> / 11</p>
+        </div>
+      </div>
+      <p class="hint">Pause and step through the cycle frame by frame.</p>
+    </div>
+
+    <!-- Move set -->
+    <h3 class="block-title">Hero move set</h3>
+    <div class="moves">
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/idle.gif" alt="Idle animation"></div><figcaption><b>IDLE</b><span>9 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/run.gif" alt="Run animation"></div><figcaption><b>RUN</b><span>11 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/roll.gif" alt="Roll animation"></div><figcaption><b>ROLL</b><span>7 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/shoot.gif" alt="Shoot animation"></div><figcaption><b>SHOOT</b><span>5 frames</span></figcaption></figure>
+      <figure class="card wide"><div class="stagebox"><img class="px fit" src="assets/neu/combo.gif" alt="Melee combo animation"></div><figcaption><b>COMBO</b><span>26 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/heavy.gif" alt="Heavy attack animation"></div><figcaption><b>HEAVY ATTACK</b><span>24 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/death.gif" alt="Death animation"></div><figcaption><b>DEATH</b><span>8 frames</span></figcaption></figure>
+    </div>
+
+    <!-- Enemy -->
+    <h3 class="block-title enemy-title">Enemy · Pillow demon</h3>
+    <p class="block-note">A sleep-themed enemy for a student hero.</p>
+    <div class="moves enemy">
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/idle.gif" alt="Pillow demon tied up"></div><figcaption><b>TIED UP</b><span>6 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/walk.gif" alt="Pillow demon walk"></div><figcaption><b>WALK</b><span>5 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/attack.gif" alt="Pillow demon attack"></div><figcaption><b>ATTACK</b><span>14 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/death.gif" alt="Pillow demon death"></div><figcaption><b>DEATH</b><span>7 frames</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAGE 02 ============ -->
+<section class="stage alt" id="stage2">
+  <div class="wrap">
+    <header class="stage-head">
+      <span class="stage-no">STAGE 02</span>
       <h2>@anh.cayy</h2>
       <p class="sub">Animated comic reels · Instagram &amp; TikTok</p>
     </header>
@@ -138,79 +211,6 @@
     <h3 class="block-title">Illustrations</h3>
     <p class="block-note">Characters drawn into real photos, plus a few standalone pieces.</p>
     <div class="masonry"><figure class="m-item"><img src="assets/anhcay/art/beach.jpg" alt="At the beach" loading="lazy"><figcaption>At the beach</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/movie-night.jpg" alt="Movie night" loading="lazy"><figcaption>Movie night</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/fishing.jpg" alt="Fishing day" loading="lazy"><figcaption>Fishing day</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/water-break.jpg" alt="Water break" loading="lazy"><figcaption>Water break</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/great-wall.jpg" alt="Great Wall trip" loading="lazy"><figcaption>Great Wall trip</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/phone.jpg" alt="Showing off the channel" loading="lazy"><figcaption>Showing off the channel</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/sleeping.jpg" alt="Afternoon nap" loading="lazy"><figcaption>Afternoon nap</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/cosplay.jpg" alt="Cosplay chibis" loading="lazy"><figcaption>Cosplay chibis</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/paint.jpg" alt="Anh Cây cosplaying Saitama for Halloween" loading="lazy"><figcaption>Saitama cosplay for Halloween</figcaption></figure><figure class="m-item"><img src="assets/anhcay/art/birds.jpg" alt="Gym birds" loading="lazy"><figcaption>Gym birds</figcaption></figure></div>
-  </div>
-</section>
-
-<!-- ============ STAGE 02 · GAME ============ -->
-<section class="stage alt" id="stage2">
-  <div class="wrap">
-    <header class="stage-head">
-      <span class="stage-no">STAGE 02</span>
-      <h2>NEU Student</h2>
-      <p class="sub">2D pixel platformer · Graduation thesis · Unity</p>
-    </header>
-
-    <div class="intro-grid">
-      <figure class="screen">
-        <video id="gameplay" src="assets/gameplay.mp4" poster="assets/gameplay_poster.jpg" controls muted loop playsinline preload="metadata"></video>
-        <figcaption>Gameplay capture · ~1 min</figcaption>
-      </figure>
-      <div class="intro-text">
-        <p>A 2D pixel-art platformer I built <strong>solo</strong> in Unity as my IT graduation thesis at the National Economics University (NEU), Hanoi.</p>
-        <p>I drew every sprite by hand in Piskel, frame by frame: the hero, a NEU student in the university uniform, and a pillow demon enemy. Then I set up all animations in-engine.</p>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Solo: character design, sprite animation, Unity implementation</dd></div>
-          <div><dt>Tools</dt><dd><span class="chip">Piskel</span><span class="chip">Unity</span></dd></div>
-          <div><dt>Focus</dt><dd>Character design and frame-by-frame animation</dd></div>
-          <div><dt>Takeaway</dt><dd>Building a whole game myself taught me how artwork is actually used in a product: imported, sliced, layered and animated. I prepare files that are ready to use from the start.</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <!-- Sprite sheet + live player -->
-    <div class="sheet-block">
-      <h3 class="block-title">Run cycle · sprite sheet</h3>
-      <div class="sheet-row">
-        <div class="sheet-scroll">
-          <img class="px sheet" src="assets/neu/run_sheet.png" alt="Sprite sheet of the run cycle, 11 frames">
-          <div class="frame-marks" aria-hidden="true"></div>
-        </div>
-        <div class="player">
-          <div class="player-view"><div class="runner" id="runner"></div></div>
-          <div class="player-ctrl">
-            <button type="button" id="pp" aria-label="Pause">❚❚</button>
-            <button type="button" id="step" aria-label="Next frame">▶|</button>
-            <button type="button" class="spd" data-fps="6">0.5×</button>
-            <button type="button" class="spd on" data-fps="12">1×</button>
-            <button type="button" class="spd" data-fps="24">2×</button>
-          </div>
-          <p class="frame-no">Frame <span id="fno">1</span> / 11</p>
-        </div>
-      </div>
-      <p class="hint">Pause and step through the cycle frame by frame.</p>
-    </div>
-
-    <!-- Move set -->
-    <h3 class="block-title">Hero move set</h3>
-    <div class="moves">
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/idle.gif" alt="Idle animation"></div><figcaption><b>IDLE</b><span>9 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/run.gif" alt="Run animation"></div><figcaption><b>RUN</b><span>11 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/roll.gif" alt="Roll animation"></div><figcaption><b>ROLL</b><span>7 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/shoot.gif" alt="Shoot animation"></div><figcaption><b>SHOOT</b><span>5 frames</span></figcaption></figure>
-      <figure class="card wide"><div class="stagebox"><img class="px fit" src="assets/neu/combo.gif" alt="Melee combo animation"></div><figcaption><b>COMBO</b><span>26 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/heavy.gif" alt="Heavy attack animation"></div><figcaption><b>HEAVY ATTACK</b><span>24 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/death.gif" alt="Death animation"></div><figcaption><b>DEATH</b><span>8 frames</span></figcaption></figure>
-    </div>
-
-    <!-- Enemy -->
-    <h3 class="block-title enemy-title">Enemy · Pillow demon</h3>
-    <p class="block-note">A sleep-themed enemy for a student hero.</p>
-    <div class="moves enemy">
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/idle.gif" alt="Pillow demon tied up"></div><figcaption><b>TIED UP</b><span>6 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/walk.gif" alt="Pillow demon walk"></div><figcaption><b>WALK</b><span>5 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/attack.gif" alt="Pillow demon attack"></div><figcaption><b>ATTACK</b><span>14 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/death.gif" alt="Pillow demon death"></div><figcaption><b>DEATH</b><span>7 frames</span></figcaption></figure>
-    </div>
   </div>
 </section>
 
