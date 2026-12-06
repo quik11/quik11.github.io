@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tran Quang Khanh · 2D Game Artist</title>
-<meta name="description" content="Portfolio of Tran Quang Khanh, a 2D game artist: pixel art, sprite animation and chibi characters.">
-<meta property="og:title" content="Tran Quang Khanh · 2D Game Artist">
-<meta property="og:description" content="Pixel art, sprite animation and chibi characters. Open to 2D game artist internships.">
+<title>Tran Quang Khanh · Illustrator &amp; 2D Animator</title>
+<meta name="description" content="Portfolio of Tran Quang Khanh, illustrator and 2D animator: animated comic reels, character illustration and pixel art.">
+<meta property="og:title" content="Tran Quang Khanh · Illustrator &amp; 2D Animator">
+<meta property="og:description" content="Animated comic reels, character illustration and pixel art.">
 <meta property="og:image" content="assets/gameplay_poster.jpg">
 <link rel="icon" href="assets/neu/run_sheet.png">
 <link rel="stylesheet" href="style.css?v=8">
@@ -17,8 +17,8 @@
 <header class="hud" id="top">
   <a class="logo" href="#top" aria-label="Back to top">KHANH<span>.</span>TRAN</a>
   <nav>
-    <a href="#stage1">Game</a>
-    <a href="#stage2">@anh.cayy</a>
+    <a href="#stage1">@anh.cayy</a>
+    <a href="#stage2">Game</a>
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Contact</a>
@@ -46,8 +46,7 @@
   <div class="hero-copy">
     <p class="kicker">Portfolio · 2026</p>
     <h1>TRAN QUANG<br>KHANH</h1>
-    <p class="role">2D GAME ARTIST</p>
-    <p class="tagline">Pixel art · Sprite animation · Chibi characters</p>
+    <p class="tagline">Illustration · 2D animation · Pixel art · Characters</p>
     <a class="start" href="#stage1">▶ PRESS START</a>
   </div>
 
@@ -59,84 +58,11 @@
   </div>
 </section>
 
-<!-- ============ STAGE 01 ============ -->
+<!-- ============ STAGE 01 · @anh.cayy ============ -->
 <section class="stage" id="stage1">
   <div class="wrap">
     <header class="stage-head">
       <span class="stage-no">STAGE 01</span>
-      <h2>NEU Student</h2>
-      <p class="sub">2D pixel platformer · Graduation thesis · Unity</p>
-    </header>
-
-    <div class="intro-grid">
-      <figure class="screen">
-        <video id="gameplay" src="assets/gameplay.mp4" poster="assets/gameplay_poster.jpg" controls muted loop playsinline preload="metadata"></video>
-        <figcaption>Gameplay capture · ~1 min</figcaption>
-      </figure>
-      <div class="intro-text">
-        <p>A 2D pixel-art platformer I built <strong>solo</strong> in Unity as my IT graduation thesis at the National Economics University (NEU), Hanoi.</p>
-        <p>I drew every sprite by hand in Piskel, frame by frame: the hero, a NEU student in the university uniform, and a pillow demon enemy. Then I set up all animations in-engine.</p>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Solo: character design, sprite animation, Unity implementation</dd></div>
-          <div><dt>Tools</dt><dd><span class="chip">Piskel</span><span class="chip">Unity</span></dd></div>
-          <div><dt>Focus</dt><dd>Character design and frame-by-frame animation</dd></div>
-          <div><dt>Edge</dt><dd>I understand the Unity engine from building a whole game in it. That gives me an edge as a game artist: I know how art is imported, sliced and animated in-engine, so I draw assets that work in the game from the start.</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <!-- Sprite sheet + live player -->
-    <div class="sheet-block">
-      <h3 class="block-title">Run cycle · sprite sheet</h3>
-      <div class="sheet-row">
-        <div class="sheet-scroll">
-          <img class="px sheet" src="assets/neu/run_sheet.png" alt="Sprite sheet of the run cycle, 11 frames">
-          <div class="frame-marks" aria-hidden="true"></div>
-        </div>
-        <div class="player">
-          <div class="player-view"><div class="runner" id="runner"></div></div>
-          <div class="player-ctrl">
-            <button type="button" id="pp" aria-label="Pause">❚❚</button>
-            <button type="button" id="step" aria-label="Next frame">▶|</button>
-            <button type="button" class="spd" data-fps="6">0.5×</button>
-            <button type="button" class="spd on" data-fps="12">1×</button>
-            <button type="button" class="spd" data-fps="24">2×</button>
-          </div>
-          <p class="frame-no">Frame <span id="fno">1</span> / 11</p>
-        </div>
-      </div>
-      <p class="hint">Pause and step through the cycle frame by frame.</p>
-    </div>
-
-    <!-- Move set -->
-    <h3 class="block-title">Hero move set</h3>
-    <div class="moves">
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/idle.gif" alt="Idle animation"></div><figcaption><b>IDLE</b><span>9 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/run.gif" alt="Run animation"></div><figcaption><b>RUN</b><span>11 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/roll.gif" alt="Roll animation"></div><figcaption><b>ROLL</b><span>7 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/shoot.gif" alt="Shoot animation"></div><figcaption><b>SHOOT</b><span>5 frames</span></figcaption></figure>
-      <figure class="card wide"><div class="stagebox"><img class="px fit" src="assets/neu/combo.gif" alt="Melee combo animation"></div><figcaption><b>COMBO</b><span>26 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/heavy.gif" alt="Heavy attack animation"></div><figcaption><b>HEAVY ATTACK</b><span>24 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/death.gif" alt="Death animation"></div><figcaption><b>DEATH</b><span>8 frames</span></figcaption></figure>
-    </div>
-
-    <!-- Enemy -->
-    <h3 class="block-title enemy-title">Enemy · Pillow demon</h3>
-    <p class="block-note">A sleep-themed enemy for a student hero.</p>
-    <div class="moves enemy">
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/idle.gif" alt="Pillow demon tied up"></div><figcaption><b>TIED UP</b><span>6 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/walk.gif" alt="Pillow demon walk"></div><figcaption><b>WALK</b><span>5 frames · loop</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/attack.gif" alt="Pillow demon attack"></div><figcaption><b>ATTACK</b><span>14 frames</span></figcaption></figure>
-      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/death.gif" alt="Pillow demon death"></div><figcaption><b>DEATH</b><span>7 frames</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STAGE 02 ============ -->
-<section class="stage alt" id="stage2">
-  <div class="wrap">
-    <header class="stage-head">
-      <span class="stage-no">STAGE 02</span>
       <h2>@anh.cayy</h2>
       <p class="sub">Animated comic reels · Instagram &amp; TikTok</p>
     </header>
@@ -215,6 +141,79 @@
   </div>
 </section>
 
+<!-- ============ STAGE 02 · GAME ============ -->
+<section class="stage alt" id="stage2">
+  <div class="wrap">
+    <header class="stage-head">
+      <span class="stage-no">STAGE 02</span>
+      <h2>NEU Student</h2>
+      <p class="sub">2D pixel platformer · Graduation thesis · Unity</p>
+    </header>
+
+    <div class="intro-grid">
+      <figure class="screen">
+        <video id="gameplay" src="assets/gameplay.mp4" poster="assets/gameplay_poster.jpg" controls muted loop playsinline preload="metadata"></video>
+        <figcaption>Gameplay capture · ~1 min</figcaption>
+      </figure>
+      <div class="intro-text">
+        <p>A 2D pixel-art platformer I built <strong>solo</strong> in Unity as my IT graduation thesis at the National Economics University (NEU), Hanoi.</p>
+        <p>I drew every sprite by hand in Piskel, frame by frame: the hero, a NEU student in the university uniform, and a pillow demon enemy. Then I set up all animations in-engine.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Solo: character design, sprite animation, Unity implementation</dd></div>
+          <div><dt>Tools</dt><dd><span class="chip">Piskel</span><span class="chip">Unity</span></dd></div>
+          <div><dt>Focus</dt><dd>Character design and frame-by-frame animation</dd></div>
+          <div><dt>Takeaway</dt><dd>Building a whole game myself taught me how artwork is actually used in a product: imported, sliced, layered and animated. I prepare files that are ready to use from the start.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Sprite sheet + live player -->
+    <div class="sheet-block">
+      <h3 class="block-title">Run cycle · sprite sheet</h3>
+      <div class="sheet-row">
+        <div class="sheet-scroll">
+          <img class="px sheet" src="assets/neu/run_sheet.png" alt="Sprite sheet of the run cycle, 11 frames">
+          <div class="frame-marks" aria-hidden="true"></div>
+        </div>
+        <div class="player">
+          <div class="player-view"><div class="runner" id="runner"></div></div>
+          <div class="player-ctrl">
+            <button type="button" id="pp" aria-label="Pause">❚❚</button>
+            <button type="button" id="step" aria-label="Next frame">▶|</button>
+            <button type="button" class="spd" data-fps="6">0.5×</button>
+            <button type="button" class="spd on" data-fps="12">1×</button>
+            <button type="button" class="spd" data-fps="24">2×</button>
+          </div>
+          <p class="frame-no">Frame <span id="fno">1</span> / 11</p>
+        </div>
+      </div>
+      <p class="hint">Pause and step through the cycle frame by frame.</p>
+    </div>
+
+    <!-- Move set -->
+    <h3 class="block-title">Hero move set</h3>
+    <div class="moves">
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/idle.gif" alt="Idle animation"></div><figcaption><b>IDLE</b><span>9 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/run.gif" alt="Run animation"></div><figcaption><b>RUN</b><span>11 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/roll.gif" alt="Roll animation"></div><figcaption><b>ROLL</b><span>7 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/shoot.gif" alt="Shoot animation"></div><figcaption><b>SHOOT</b><span>5 frames</span></figcaption></figure>
+      <figure class="card wide"><div class="stagebox"><img class="px fit" src="assets/neu/combo.gif" alt="Melee combo animation"></div><figcaption><b>COMBO</b><span>26 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/heavy.gif" alt="Heavy attack animation"></div><figcaption><b>HEAVY ATTACK</b><span>24 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/neu/death.gif" alt="Death animation"></div><figcaption><b>DEATH</b><span>8 frames</span></figcaption></figure>
+    </div>
+
+    <!-- Enemy -->
+    <h3 class="block-title enemy-title">Enemy · Pillow demon</h3>
+    <p class="block-note">A sleep-themed enemy for a student hero.</p>
+    <div class="moves enemy">
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/idle.gif" alt="Pillow demon tied up"></div><figcaption><b>TIED UP</b><span>6 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/walk.gif" alt="Pillow demon walk"></div><figcaption><b>WALK</b><span>5 frames · loop</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/attack.gif" alt="Pillow demon attack"></div><figcaption><b>ATTACK</b><span>14 frames</span></figcaption></figure>
+      <figure class="card"><div class="stagebox"><img class="px fit" src="assets/pillow/death.gif" alt="Pillow demon death"></div><figcaption><b>DEATH</b><span>7 frames</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ BEHIND THE SCENES ============ -->
 <section class="stage" id="process">
   <div class="wrap">
@@ -265,20 +264,19 @@
         <img class="px fit" src="assets/neu/idle.gif" alt="" data-photo="assets/khanh.jpg">
       </div>
       <div class="info">
-        <p class="lead">I studied IT, but game art is the path I chose. I have loved video games for as long as I can remember, and that passion for games, art and animation is what drives my work. My understanding of the Unity engine is my edge: I know how art works inside a game, so I draw assets that are ready to use. I care about characters that feel alive: clear shapes, readable poses and timing that sells the motion.</p>
+        <p class="lead">I studied IT, but art and animation are the path I chose. I have loved drawing, cartoons and video games for as long as I can remember, and that passion is what drives my work, from comic reels watched by millions to a full game I drew and built myself. I care about characters that feel alive: clear shapes, readable poses and timing that sells the motion.</p>
         <div class="cols">
           <div>
-            <h4>Class</h4>
-            <p>2D Game Artist · Intern</p>
             <h4>Education</h4>
             <p>National Economics University, Hanoi<br>B.Sc. Information Technology · 2023–2026<br>GPA 3.5 / 4.0 · IELTS 7.5</p>
             <h4>Next quest</h4>
-            <p>Ready to learn any tool or skill the team needs: Photoshop, Spine, 3D and more</p>
+            <p>Ready to learn any tool or skill the team needs: Photoshop, After Effects, 3D and more</p>
           </div>
           <div>
             <h4>Abilities</h4>
             <ul class="abilities">
               <li>2D animation</li>
+              <li>Character design &amp; illustration</li>
               <li>Pixel art &amp; sprite sheets</li>
               <li>Chibi &amp; cartoon characters</li>
               <li>3D form &amp; perspective in 2D drawing</li>
@@ -303,7 +301,7 @@
 <section class="continue" id="contact">
   <p class="cont-title">CONTINUE?</p>
   <p class="countdown" aria-hidden="true">9</p>
-  <p class="cont-sub">Open to 2D game artist internships · available full-time from December 2026</p>
+  <p class="cont-sub">Open to illustration, animation and art roles · available full-time from December 2026</p>
   <div class="cont-links">
     <a class="btn big" href="mailto:tranquangkhanh2005@gmail.com">▶ tranquangkhanh2005@gmail.com</a>
     <a class="btn" href="tel:+84353881005">+84 353 881 005</a>
