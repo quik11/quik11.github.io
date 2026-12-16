@@ -302,7 +302,7 @@ strong{color:#fff}
 .cinema{max-width:860px}
 .moves{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stagebox{overflow:hidden;min-width:0}
-.stagebox img{max-width:100%!important;height:auto!important;max-height:100%;object-fit:contain}
+.stagebox img{display:block;flex:0 0 auto}
 @media (max-width:960px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* One More Game bento */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:280px;gap:16px}

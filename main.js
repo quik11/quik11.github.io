@@ -6,15 +6,15 @@
     if (!img.naturalWidth || !img.isConnected) return;
     let k;
     if (img.dataset.scale) {
-      k = +img.dataset.scale * (innerWidth < 640 ? 0.5 : 1);
+      k = Math.max(1, Math.round(+img.dataset.scale * (innerWidth < 640 ? 0.5 : 1)));
     } else {
       const box = img.parentElement;
       const cs = getComputedStyle(box);
       const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const h = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const fit = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-      k = Math.max(1, Math.floor(fit));
-      if (k * 1.4 < fit) k = fit * 0.92; // very small sprite: allow a fractional step so it is not tiny
+      const maxK = img.dataset.maxScale ? +img.dataset.maxScale : Infinity;
+      k = Math.max(1, Math.min(maxK, Math.floor(fit)));
     }
     img.style.width = img.naturalWidth * k + 'px';
     img.style.height = img.naturalHeight * k + 'px';
