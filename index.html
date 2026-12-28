@@ -9,7 +9,7 @@
 <meta property="og:description" content="Solo Unity 2D action game, animated comic reels, character illustration and pixel art.">
 <meta property="og:image" content="assets/gameplay_poster.jpg">
 <link rel="icon" href="assets/neu/run_sheet.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -19,6 +19,7 @@
   <nav>
     <a href="#stage1">Game</a>
     <a href="#stage2">@anh.cayy</a>
+    <a href="#workflow">AI Workflow</a>
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Contact</a>
@@ -211,8 +212,91 @@
   </div>
 </section>
 
+<!-- ============ STAGE 03 · VIBE CODING & AI WORKFLOW ============ -->
+<section class="stage" id="workflow">
+  <div class="wrap">
+    <header class="stage-head">
+      <span class="stage-no">STAGE 03</span>
+      <h2>Vibe Coding &amp; AI Workflow</h2>
+      <p class="sub">Claude · ChatGPT · Gemini · Unity Editor automation · Python/C tooling</p>
+    </header>
+
+    <p class="wf-lead">I use AI coding tools not as black boxes, but inside <strong>verified engineering pipelines</strong>: pairing fast AI-assisted prototyping with automated physics checks, Unity Editor scripts, and hands-on debugging so ideas turn into playable builds quickly.</p>
+
+    <!-- 4-step pipeline -->
+    <h3 class="block-title" style="margin-top:42px">AI-assisted level &amp; animation pipeline</h3>
+    <p class="block-note">How I accelerated solo production on &ldquo;Brand NEU day&rdquo; (Unity 6) from text map to playable scene.</p>
+    <div class="wf-steps">
+      <div class="wf-step">
+        <span class="wf-num">01</span>
+        <h4>AI Level Draft</h4>
+        <p>Prompt <strong>Claude</strong> with character physics metrics (jump arc, dash, web-pull reach) to draft ASCII maps and layout rules.</p>
+      </div>
+      <div class="wf-step">
+        <span class="wf-num">02</span>
+        <h4>50 Hz Physics Check</h4>
+        <p>Validate every map via a <strong>Python + C (<code>ctypes</code>)</strong> 50 Hz trajectory solver — <strong>16/16</strong> solvability checks in ~0.02s.</p>
+      </div>
+      <div class="wf-step">
+        <span class="wf-num">03</span>
+        <h4>Unity Auto-Build</h4>
+        <p>Run <strong>7 custom Unity Editor tools</strong> to generate scenes from ASCII and auto-wire <code>AnimationClip</code>s &amp; Animator states from sprite sheets.</p>
+      </div>
+      <div class="wf-step">
+        <span class="wf-num">04</span>
+        <h4>Playtest &amp; Juice</h4>
+        <p>Tune combat feel in-editor (hitstop, custom HLSL hit-flash shader, pooled VFX) and iterate in minutes instead of hours.</p>
+      </div>
+    </div>
+
+    <!-- Authentic ASCII -> Sim -> Unity terminal showcase -->
+    <div class="wf-terminal" aria-label="Real ASCII level pipeline snippet from Man2.txt">
+      <div class="wf-term-bar">
+        <span>PIPELINE SNAPSHOT · Man2.txt → levelsim.py → LevelBuilder.cs</span>
+        <span class="wf-badge">16/16 PASS</span>
+      </div>
+      <pre class="wf-code"><span class="wf-c">@scene Man2  @tuanTra 3  @hoiTo 4</span>
+##.........................<span class="wf-y">F</span>.................................###
+##.......................................................<span class="wf-g">C</span>...###
+##..<span class="wf-c">P</span>............................................###############
+##############........<span class="wf-r">E.E</span>................<span class="wf-y">a</span>.......###############
+################################.....#######.....###############
+################################<span class="wf-r">XXXXX</span>#######<span class="wf-r">XXXXX</span>###############
+<span class="wf-dim">$ python3 levelsim.py Man2.txt  →  50Hz physics check: SOLVABLE (0.02s)
+&gt; Unity Menu: Brand NEU day / Build Level from Text  →  Man2.unity ready</span></pre>
+    </div>
+
+    <!-- Real Vibe Coding outputs -->
+    <h3 class="block-title">Real tooling &amp; AI prototypes shipped</h3>
+    <div class="wf-grid">
+      <article class="wf-card">
+        <span class="wf-tag">UNITY EDITOR · C#</span>
+        <h4>7 Custom Editor Tools (~2.5K LOC)</h4>
+        <p>Built <code>LevelBuilder</code> (ASCII-to-Scene), <code>BossBuilder</code>, <code>BangChinhThongSo</code> (live combat tuning window), plus <code>PlayerDodgeAnimationSetup</code> &amp; <code>WebAndStunAnimationSetup</code> to programmatically build clips and transitions from sprite sheets.</p>
+        <div class="wf-tools"><span class="chip">Unity 6</span><span class="chip">C# Editor</span><span class="chip">Claude</span></div>
+        <a class="btn wf-btn" href="https://github.com/quik11/Khoa-luan-tot-nghiep-game-2D-Unity/tree/main/Source/Assets/Editor" target="_blank" rel="noopener">View Editor Tools ↗</a>
+      </article>
+
+      <article class="wf-card">
+        <span class="wf-tag">SIMULATION &amp; ART PIPELINE</span>
+        <h4>Python / C Physics &amp; Parallax Suite</h4>
+        <p>Paired with Claude to build a C-accelerated 50 Hz <code>FixedUpdate</code> reachability verifier (<code>levelsim.py</code> + <code>flycore.c</code>) and a Python/Pillow pipeline that slices seamless parallax layers and renders 5-camera previews before Unity import.</p>
+        <div class="wf-tools"><span class="chip">Python</span><span class="chip">C (ctypes)</span><span class="chip">Pillow</span></div>
+        <a class="btn wf-btn" href="https://github.com/quik11/Khoa-luan-tot-nghiep-game-2D-Unity/tree/main/Source/Docs/CongCu" target="_blank" rel="noopener">View Pipeline Code ↗</a>
+      </article>
+
+      <article class="wf-card">
+        <span class="wf-tag">RAPID PROTOTYPING · i3 JSC</span>
+        <h4>AI-Assisted Business Web Prototype</h4>
+        <p>Applied Vibe Coding outside games during my Zoho Implementation traineeship: used AI coding assistants to write <strong>Deluge</strong> scripts in Zoho Creator, turning business requirements into a working sales app (booking, invoicing, inventory).</p>
+        <div class="wf-tools"><span class="chip">Zoho Creator</span><span class="chip">Deluge</span><span class="chip">ChatGPT / Gemini</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ BEHIND THE SCENES ============ -->
-<section class="stage" id="process">
+<section class="stage alt" id="process">
   <div class="wrap">
     <header class="stage-head">
       <span class="stage-no">BONUS STAGE</span>
