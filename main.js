@@ -99,7 +99,7 @@
   const track = document.getElementById('track');
   if (track) {
     const slides = [...track.children], dots = document.getElementById('dots'), pcap = document.getElementById('pcap');
-    const caps = ['Instagram profile', 'Top reel · 25.8M views · 2.3M likes', 'Instagram grid', 'Reel · 970K views', 'Reel · 1.3M views', 'TikTok profile · 1.5M likes'];
+    const caps = ['Instagram profile', 'Top reel · 26M views · 2.3M likes', 'Instagram grid', 'Reel · 1M views', 'Reel · 1.3M views', 'TikTok profile · 1.5M likes', 'TikTok grid'];
     slides.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Screen ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); });
     let cur = 0;
     const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: cur * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
