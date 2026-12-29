@@ -4,6 +4,7 @@
   /* ---------- Integer pixel scaling: keeps every pixel square ---------- */
   function scaleImg(img) {
     if (!img.naturalWidth || !img.isConnected) return;
+    const uiScale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
     let k;
     if (img.dataset.scale) {
       k = Math.max(1, Math.round(+img.dataset.scale * (innerWidth < 640 ? 0.5 : 1)));
@@ -12,12 +13,12 @@
       const cs = getComputedStyle(box);
       const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const h = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      const fit = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+      const fit = Math.min(w / (img.naturalWidth * uiScale), h / (img.naturalHeight * uiScale));
       const maxK = img.dataset.maxScale ? +img.dataset.maxScale : Infinity;
       k = Math.max(1, Math.min(maxK, Math.floor(fit)));
     }
-    img.style.width = img.naturalWidth * k + 'px';
-    img.style.height = img.naturalHeight * k + 'px';
+    img.style.width = img.naturalWidth * k * uiScale + 'px';
+    img.style.height = img.naturalHeight * k * uiScale + 'px';
     img.style.maxWidth = 'none';
   }
   const pxImgs = [...document.querySelectorAll('img.actor, img.fit')];
@@ -41,9 +42,9 @@
   /* ---------- Sprite sheet player ---------- */
   const runner = document.getElementById('runner');
   const fno = document.getElementById('fno');
-  const FRAMES = 11, FW = 210;
+  const FRAMES = 11;
   let frame = 0, fps = 12, playing = !reduce, last = 0;
-  const draw = () => { runner.style.backgroundPosition = `${-frame * FW}px 0`; fno.textContent = frame + 1; };
+  const draw = () => { runner.style.backgroundPosition = `${(frame / (FRAMES - 1)) * 100}% 0`; fno.textContent = frame + 1; };
   function tick(t) {
     if (playing && t - last >= 1000 / fps) { frame = (frame + 1) % FRAMES; draw(); last = t; }
     requestAnimationFrame(tick);
@@ -178,6 +179,6 @@
 
 // One More Game strip arrows
 (()=>{const t=document.getElementById('omgtrack');if(!t)return;
-const step=d=>{const w=t.querySelector('.b-item');t.scrollBy({left:d*((w?w.offsetWidth:300)+14),behavior:'smooth'})};
+const step=d=>{const w=t.querySelector('.b-item');const gap=parseFloat(getComputedStyle(t).columnGap)||14;t.scrollBy({left:d*((w?w.offsetWidth:300)+gap),behavior:'smooth'})};
 document.getElementById('omgprev').addEventListener('click',()=>step(-1));
 document.getElementById('omgnext').addEventListener('click',()=>step(1));})();
